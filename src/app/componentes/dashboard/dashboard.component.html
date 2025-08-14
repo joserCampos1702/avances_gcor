@@ -1,0 +1,251 @@
+<!-- dashboard.component.html (Your original content, slightly adjusted for app-progress-chart) -->
+<div class="text-center mt-12 mb-12 md:mb-16">
+      <h1 class="mb-4 text-white font-sans text-4xl md:text-5xl font-black text-shadow-custom">Reporte de Avances para Proyectos  
+        <br> 
+        </h1>
+        <span class="text-4xl md:text-5xl font-black text-shadow-custom bg-gradient-to-r from-[#bd05c2] to-[#002D87] bg-clip-text text-transparent">
+          Portal GCOR - GIFP
+        </span>
+      <p class="mt-6 text-lg text-white mt-3">Plataformas de Gestión de Información Estratégica para la GCOR </p>
+</div>
+
+
+<section id="dashboard" class="mb-12 md:mb-16 ">
+  <div class="relative rounded-2xl shadow-lg p-6 md:p-8 border-t-4 border-[#8823A5]">
+    <h2 class="text-2xl md:text-3xl font-bold mb-4 text-white text-center">Panel de Control para Proyectos</h2>
+    <p class="text-center text-gray-400 max-w-4xl mx-auto mb-8">
+      Esta aplicación presenta el estado actual y los avances de dos proyectos clave: el Gestor de Información Y Formación del Personal (GIFP) y el Portal GCOR MAWARI. Seleccione un proyecto a continuación para explorar sus detalles, hitos y próximos pasos. El objetivo es ofrecer una visión clara y centralizada del progreso para facilitar la toma de decisiones.
+    </p>
+
+    <div class="flex justify-center items-center gap-4 mb-8">
+      <button
+        (click)="setActiveProject('gfip')"
+        class="nav-button font-bold py-3 px-8 rounded-full shadow-md text-lg"
+        [class.active]="activeProject === 'gfip'">
+        Proyecto GIFP
+      </button>
+      <button
+        (click)="setActiveProject('gcor')"
+        class="nav-button font-bold py-3 px-8 rounded-full shadow-md text-lg"
+        [class.active]="activeProject === 'gcor'">
+        Portal GCOR
+      </button>
+    </div>
+
+    <div id="project-details">
+      @if (activeProject === 'gfip') {
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+          <div class="bg-indigo-800/10 p-6 rounded-xl border border-gray-200">
+            <h3 class="font-bold text-xl text-white mb-3">Misión del Proyecto GIFP CANARAGUA</h3>
+            <p class="text-gray-400 mb-4">Centralizar en una base de datos (BD) la información personal, administrativa, educativa y de rendimiento del personal de CANTV.</p>
+            <h4 class="font-bold text-lg text-gray-300 mb-10">Progreso total del proyecto</h4>
+            <div class="mb-8">
+                <!-- Assuming app-progress-chart is a real component -->
+                <app-progress-chart/>
+            </div>
+          </div>
+          <div class="bg-indigo-800/10 p-6 rounded-xl border border-gray-200">
+            <h3 class="font-bold text-xl text-white mb-4 ml-14 ">Planificación del proyecto (GIFP)</h3>
+            <ol class="relative border-l border-gray-300 ml-18">
+                <li class="mb-8 ml-6">
+                    <span class="absolute flex items-center justify-center w-8 h-8 bg-[#002D87] rounded-full -left-4 ring-4 ring-gray-50">✅</span>
+                    <h5 class="mb-1 text-lg font-semibold text-gray-300 ml-2">Fase de conceptualización</h5>
+                    <time class="block mb-2 text-sm font-normal text-gray-500 ml-2">Entregado: 02/062025</time>
+                </li>
+                <li class="mb-8 ml-6">
+                    <span class="absolute flex items-center justify-center w-8 h-8 bg-[#002D87] rounded-full -left-4 ring-4 ring-gray-50">✅</span>
+                    <h5 class="mb-1 text-lg font-semibold text-gray-300 ml-2">Fase de Diseño UA - UX</h5>
+                    <time class="block mb-2 text-sm font-normal text-gray-500 ml-2">Entregado: 07/07/2025</time>
+                </li>
+                <li class="ml-6">
+                    <span class="absolute flex items-center justify-center w-8 h-8 bg-[#8823A5] rounded-full -left-4 ring-4 ring-gray-50"> 👨‍💻</span>
+                    <h5 class="mb-1 text-lg font-semibold text-gray-300 ml-2">Fase de Desarrollo</h5>
+                    <time class="block mb-2 text-sm font-normal text-gray-500 ml-2">En proceso: 15/09/2025</time>
+                </li>
+                <li class="mb-8 ml-6">
+                    <span class="absolute flex items-center justify-center w-8 h-8 bg-[#8823A5] rounded-full -left-4 ring-4 ring-gray-50">📦</span>
+                    <h5 class="mb-1 text-lg font-semibold text-gray-300 ml-2">Estructura de Base de Datos</h5>
+                    <time class="block mb-2 text-sm font-normal text-gray-500 ml-2">Estimado: 20/10/2025</time>
+                </li>
+                <li class="mb-8 ml-6">
+                    <span class="absolute flex items-center justify-center w-8 h-8 bg-[#8823A5] rounded-full -left-4 ring-4 ring-gray-50">⚙️</span>
+                    <h5 class="mb-1 text-lg font-semibold text-gray-300 ml-2">Desarrollo de APIS y End-points</h5>
+                    <time class="block mb-2 text-sm font-normal text-gray-500 ml-2">Estimado: 15/12/2025</time>
+                </li>
+                <li class="mb-8 ml-6">
+                    <span class="absolute flex items-center justify-center w-8 h-8 bg-[#8823A5] rounded-full -left-4 ring-4 ring-gray-50">🚀</span>
+                    <h5 class="mb-1 text-lg font-semibold text-gray-300 ml-2">Despliegue a Servidor CANTV</h5>
+                    <time class="block mb-2 text-sm font-normal text-gray-500 ml-2">Estimado: 10/02/2026</time>
+                </li>
+            </ol>
+          </div>
+        </div>
+
+        <section id="details" class="mt-12 mb-12 md:mb-16">
+          <h2 class="text-2xl md:text-3xl font-bold mb-6 text-white text-center">Fase actual del proyecto: Fase de desarrollo</h2>
+          <p class="text-center text-gray-300 max-w-4xl mx-auto mb-8">
+            La fase de desarrollo constituye la etapa central y más intensiva en la ejecución de un proyecto. Durante este periodo, los diseños y planes previos se materializan, transformándose en el producto, servicio o sistema final. Esta fase es un proceso dinámico y multifacético que abarca varias actividades clave
+          </p>
+          <div class="grid grid-cols-1 md:grid-cols-5 gap-8">
+            <div class="md:col-span-3 bg-indigo-800/10 p-6 rounded-2xl shadow-lg">
+              <h3 class="font-bold text-xl mb-8 text-center text-white">Proceso de la Fase de desarrollo</h3>
+              <div class="space-y-6">
+                <div class="flex items-center gap-4">
+                  <div class="w-10 h-10 bg-[#8823A5] rounded-full flex items-center justify-center text-white font-bold text-xl">1</div>
+                  <div>
+                    <h4 class="ml-2 font-semibold text-white">Codificación e Implementación</h4>
+                    <p class="ml-2 text-sm text-gray-400"> Es el corazón de la fase, donde se construye activamente el proyecto.</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-4">
+                  <div class="w-10 h-10 bg-[#8823A5] rounded-full flex items-center justify-center text-white font-bold text-xl">2</div>
+                  <div>
+                    <h4 class="ml-2 font-semibold text-white">Pruebas (Testing)</h4>
+                    <p class="ml-2 text-sm text-gray-400">Las pruebas buscan identificar y corregir errores (bugs), verificar la funcionalidad de cada componente</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-4">
+                  <div class="w-10 h-10 bg-[#8823A5] rounded-full flex items-center justify-center text-white font-bold text-xl">3</div>
+                  <div>
+                    <h4 class="ml-2 font-semibold text-white">Integración</h4>
+                    <p class="ml-2 text-sm text-gray-400"> Cuando un proyecto se compone de múltiples módulos o subsistemas, la integración es esencial.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="md:col-span-2 p-6 rounded-2xl shadow-lg bg-indigo-800/10">
+              <h3 class="font-bold text-xl mb-4 text-center text-white">Compromisos adquiridos</h3>
+              <div class="space-y-4">
+                <div>
+                  <h4 class="text-lg font-semibold text-gray-300 mb-4">✔ Culminación del Módulo</h4>
+                  <p class="text-sm text-gray-400">Se estima según la planificación del proyecto la entrega para la fecha 20/12/2025</p>
+                </div>
+                <div>
+                  <h4 class="text-lg font-semibold text-gray-300 mb-4">✔ Entrega de reporte</h4>
+                  <p class="text-sm text-gray-400">El proximo reporte y actualización de la fase 01/08/2025</p>
+                </div>
+              </div>
+              <div class="bg-green-100 text-green-800 p-3 mt-4 rounded-lg text-center font-bold">Proximo avance 01/08/2025</div>
+            </div>
+          </div>
+
+          <div class="mt-12 bg-gradient-to-br from-[#bd05c2] to-[#002D87]/40 text-white rounded-xl shadow-lg p-6 text-center h-full flex flex-col justify-center items-center mt-20">
+            <p class="text-xl md:text-2xl font-bold mb-2">¡Lanzamiento Oficial!</p>
+            <p class="text-lg mb-4">El proyecto <span class="font-bold"> GIFP</span> Se encuentra en fase de desarrollo<span class="font-bold"> Se lanzará oficialmente el día 20/12/2025</span>.</p>
+            <span class="text-6xl">🎉</span>
+            <div class="mt-6 pt-4 border-t border-white/30 w-full text-center">
+              <p class="font-bold text-lg">En este momento estamos en la fase de Desarrollo</p>
+              <p>Inicio de desarrollo en Julio en colaboración con equipo de pasantes</p>
+            </div>
+          </div>
+        </section>
+      }
+
+      @if (activeProject === 'gcor') {
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+          <div class="bg-indigo-800/10 p-6 rounded-xl border border-gray-200">
+            <h3 class="font-bold text-xl text-white mb-3">Misión del Proyecto Portal Gcor MAWARI</h3>
+            <p class="text-gray-400 mb-4">Modernizar y optimizar la plataforma tecnológica de GCOR para mejorar la eficiencia en el diagnóstico de fallas de elementos de red, así como centralizar y resguardar la información estratégica de la gerencia</p>
+            <h4 class="font-bold text-lg text-gray-300 mb-12">Progreso de Fase de Diseño</h4>
+            <app-progress-chart></app-progress-chart>
+          </div>
+          <div class="bg-indigo-800/10 p-6 rounded-xl border border-gray-200">
+            <h3 class="font-bold text-xl text-white mb-4 ml-14">Planificación del proyecto (Portal GCOR)</h3>
+            <ol class="relative border-l border-gray-300 ml-18">
+                <li class="mb-8 ml-6">
+                    <span class="absolute flex items-center justify-center w-8 h-8 bg-[#002D87] rounded-full -left-4 ring-4 ring-gray-50">✅</span>
+                    <h5 class="mb-1 text-lg font-semibold text-gray-300 ml-2">Fase de conceptualización</h5>
+                    <time class="block mb-2 text-sm font-normal text-gray-500 ml-2">Entregado: 01/07/2025</time>
+                </li>
+                <li class="mb-8 ml-6">
+                    <span class="absolute flex items-center justify-center w-8 h-8 bg-[#8823A5] rounded-full -left-4 ring-4 ring-gray-50">👨‍💻</span>
+                    <h5 class="mb-1 text-lg font-semibold text-gray-300 ml-2">Inicio de Fase de Diseño</h5>
+                    <time class="block mb-2 text-sm font-normal text-gray-500 ml-2">En proceso: 01/08/2025</time>
+                </li>
+                <li class="ml-">
+                    <span class="absolute flex items-center justify-center w-8 h-8 bg-[#8823A5] rounded-full -left-4 ring-4 ring-gray-50"> 👨‍💻</span>
+                    <h5 class="ml-8 mb-1 text-lg font-semibold text-gray-300">Fase de Desarrollo microservicios</h5>
+                    <time class="block mb-2 text-sm font-normal text-gray-500 ml-8">Estimado: 01/09/2025</time>
+                </li>
+                <li class="mb-8 ml-6">
+                    <span class="absolute flex items-center justify-center w-8 h-8 bg-[#8823A5] rounded-full -left-4 ring-4 ring-gray-50">📦</span>
+                    <h5 class="mb-1 text-lg font-semibold text-gray-300 ml-2">Fase de Desarrollo Repositorio Gcor</h5>
+                    <time class="block mb-2 text-sm font-normal text-gray-500 ml-2">Estimado: 01/02/2026</time>
+                </li>
+                <li class="mb-8 ml-6">
+                    <span class="absolute flex items-center justify-center w-8 h-8 bg-[#8823A5] rounded-full -left-4 ring-4 ring-gray-50">🚀</span>
+                    <h5 class="mb-1 text-lg font-semibold text-gray-300 ml-2">Despliegue a servidor CANTV</h5>
+                    <time class="block mb-2 text-sm font-normal text-gray-500 ml-2">Estimado: 01/03/2025</time>
+                </li>
+                <li class="mb-8 ml-6">
+                    <span class="absolute flex items-center justify-center w-8 h-8 bg-[#8823A5] rounded-full -left-4 ring-4 ring-gray-50">🚀</span>
+                    <h5 class="mb-1 text-lg font-semibold text-gray-300 ml-2">Web landing Gcor</h5>
+                    <time class="block mb-2 text-sm font-normal text-gray-500 ml-2">Estimado: 01/04/2026</time>
+                </li>
+            </ol>
+          </div>
+        </div>
+
+        <section id="details" class="mt-12 mb-12 md:mb-16">
+          <h2 class="text-2xl md:text-3xl font-bold mb-6 text-white text-center">Fase actual del proyecto: Fase de Diseño UI/UX del Proyecto</h2>
+          <p class="text-center text-gray-300 max-w-4xl mx-auto mb-8">
+            Es en esta etapa donde se conceptualiza y define cómo interactuarán los usuarios con el sistema y cómo será su experiencia general
+          </p>
+          <div class="grid grid-cols-1 md:grid-cols-5 gap-8">
+            <div class="md:col-span-3 bg-indigo-800/10 p-6 rounded-2xl shadow-lg">
+              <h3 class="font-bold text-xl mb-4 text-center text-white">Proceso de la Fase de Diseño UI/UX</h3>
+              <div class="space-y-6">
+                <div class="flex items-center gap-4">
+                  <div class="w-15 h-10 bg-[#8823A5] rounded-full flex items-center justify-center text-white font-bold text-xl">1</div>
+                  <div>
+                    <h4 class="ml-2 font-semibold text-gray-300">Investigación y Análisis de Usuario</h4>
+                    <p class="ml-2 text-sm text-gray-400"> Se inicia con una profunda comprensión de los usuarios finales, sus necesidades, comportamientos, motivaciones y puntos de dolor.</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-4">
+                  <div class="w-20 h-10 bg-[#8823A5] rounded-full flex items-center justify-center text-white font-bold text-xl">2</div>
+                  <div>
+                    <h4 class="ml-2 font-semibold text-gray-300">Diseño de Interacción (UX)</h4>
+                    <p class="ml-2 text-sm text-gray-400">Se define cómo el usuario interactúa con la interfaz. Esto involucra la creación de wireframes (bocetos de baja fidelidad que delinean la estructura y el contenido) y prototipos </p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-4">
+                  <div class="w-23 h-10 bg-[#8823A5] rounded-full flex items-center justify-center text-white font-bold text-xl">3</div>
+                  <div>
+                    <h4 class="ml-2 font-semibold text-gray-300">Diseño Visual (UI)</h4>
+                    <p class="ml-2 text-sm text-gray-400">Se enfoca en la estética y la apariencia visual de la interfaz. Esto incluye la selección de paletas de colores, tipografías, iconografía, elementos gráficos y la definición de un sistema de diseño consistente.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="md:col-span-2 p-6 rounded-2xl shadow-lg bg-red">
+              <h3 class="font-bold text-xl mb-4 text-center text-white">Compromisos adquiridos</h3>
+              <div class="space-y-4">
+                <div>
+                  <h4 class="text-lg font-semibold text-gray-300">✔ Culminación del Módulo</h4>
+                  <p class="text-sm text-gray-400">Se estima según la planificación del proyecto la entrega para la fecha 30/07/2025</p>
+                </div>
+                <div>
+                  <h4 class="text-lg font-semibold text-gray-300">✔ Entrega de reporte</h4>
+                  <p class="text-sm text-gray-400">El proximo reporte y actualización de la fase 01/08/2025</p>
+                </div>
+              </div>
+              <div class="bg-green-100 text-green-800 p-3 mt-4 rounded-lg text-center font-bold">Proximo avance 01/08/2025</div>
+            </div>
+          </div>
+
+          <div class="mt-6 bg-gradient-to-br from-[#5B4EC8] to-[#8823A5]/40 text-white rounded-xl shadow-lg p-6 text-center h-full flex flex-col justify-center items-center mt-18">
+            <p class="text-xl md:text-2xl font-bold mb-2">¡Lanzamiento Oficial!</p>
+            <p class="text-lg mb-4">El proyecto <span class="font-bold">Portal GCOR Mawari</span> Se encuentra en fase de desarrollo<span class="font-bold">Se lanzará oficialmente el día 20/02/2026</span>.</p>
+            <span class="text-6xl">🎉</span>
+            <div class="mt-6 pt-4 border-t border-white/30 w-full text-center">
+              <p class="font-bold text-lg">En este momento estamos en la fase de Diseño</p>
+              <p>Inicio de desarrollo en Junio con nuevos colaboradores.</p>
+            </div>
+          </div>
+        </section>
+      }
+    </div>
+  </div>
+</section>
+

@@ -1,0 +1,48 @@
+<!-- fase-reporte.component.html (Reusable component for phase details) -->
+<div class="bg-indigo-800/10 p-6 md:p-8 ">
+  <h3 class="text-2xl md:text-3xl font-bold mb-6 text-white text-center">{{ phaseData.title }}</h3>
+  <p class="text-center text-gray-300 max-w-4xl mx-auto mb-8">
+    {{ phaseData.description }}
+  </p>
+
+  <!-- Monthly Updates -->
+  <div class="mb-10">
+    <h4 class="font-bold text-xl text-white mb-4">Avances Mensuales</h4>
+    @if (phaseData.monthlyUpdates && phaseData.monthlyUpdates.length > 0) {
+      <div class="space-y-4">
+        @for (update of phaseData.monthlyUpdates; track update.date) {
+          <div class="bg-indigo-800/10 p-4 rounded-lg border border-gray-200">
+            <p class="font-semibold text-lg text-gray-300">{{ update.date }}</p>
+            <p class="text-gray-400">{{ update.details }}</p>
+          </div>
+        }
+      </div>
+    } @else {
+      <p class="text-gray-500 italic">No hay avances mensuales registrados para esta fase.</p>
+    }
+  </div>
+
+  <!-- Evidence Section -->
+  <div>
+    <h4 class="font-bold text-xl text-white mb-4">Evidencias</h4>
+    @if (phaseData.evidence && phaseData.evidence.length > 0) {
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 ">
+        @for (item of phaseData.evidence; track item.url) {
+          <div class="bg-indigo-800/10 p-4 rounded-lg border border-gray-200 flex flex-col items-center justify-center text-center">
+            <p class="font-semibold text-gray-300 mb-2">{{ item.description }}</p>
+            @if (item.type === 'pdf') {
+              <iframe [src]="item.url | safeUrl" class="w-full h-64 border rounded-md mb-2" title="PDF Evidence"></iframe>
+              <a [href]="item.url" target="_blank" class="text-white hover:underline font-medium">Ver PDF completo</a>
+            } @else if (item.type === 'image') {
+              <img [src]="item.url" alt="{{ item.description }}" class="w-full h-48 object-cover rounded-md mb-2 shadow-sm" />
+              <a [href]="item.url" target="_blank" class="text-white hover:underline font-medium">Ver imagen en grande</a>
+            }
+          </div>
+        }
+      </div>
+    } @else {
+      <p class="text-gray-500 italic">No hay evidencias disponibles para esta fase.</p>
+    }
+  </div>
+</div>
+

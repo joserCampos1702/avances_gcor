@@ -1,0 +1,26 @@
+<!-- reportes-gifp.component.html -->
+<section id="reportes-gifp" class="relative mb-12 md:mb-16 bg-indigo-800/10">
+<div class="rounded-2xl shadow-lg p-6 md:p-8 border-t-4 border-[#8823A5]">
+    <h2 class="text-2xl md:text-3xl font-bold mb-6 text-white text-center mb-15">Fases del proyecto GIFP</h2>
+
+    <div class="relative flex flex-wrap justify-center items-center gap-5 mb-15">
+      @for (phase of gifpPhases; track phase.id) {
+        <button
+          (click)="setActivePhase(phase.id)"
+          class="nav-button font-bold py-2 px-6 rounded-full shadow-xl text-md"
+          [class.active]="activePhase === phase.id">
+          {{ phase.shortTitle }}
+        </button>
+      }
+    </div>
+
+    <div id="gifp-phase-details" class="mt-20">
+      @if (activePhaseData) {
+        <app-fase-reporte [phaseData]="activePhaseData"></app-fase-reporte>
+      } @else {
+        <p class="text-center text-gray-600 italic">Seleccione una fase para ver su reporte detallado.</p>
+      }
+    </div>
+  </div>
+</section>
+
